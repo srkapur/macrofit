@@ -9,7 +9,7 @@ checking every coefficient. macrofit does this in one call.
 
 ## Install
 
-    pip install -e .
+    pip install macrofit
 
 ## Usage
 
