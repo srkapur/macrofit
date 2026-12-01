@@ -18,6 +18,14 @@ checking every coefficient. macrofit does this in one call.
     results = search_arima(series, d=0, alpha=0.05, max_p=3, max_q=3)
     print(results)
 
+    Example output:
+
+       p  q         aic
+    0  0  1  529.453252
+    1  2  1  532.035018
+    2  2  0  532.299916
+    3  1  0  534.245774
+
 ## How it works
 
 1. Tries every (p, q) up to `max_p` and `max_q`, with `d` fixed by you.
@@ -34,6 +42,7 @@ checking every coefficient. macrofit does this in one call.
   It is not guaranteed to be the "true" model.
 - If nothing passes, you get a warning and an empty table. Try a higher
   alpha or larger `max_p` / `max_q`.
+- Models that fail to converge are skipped.
 
 ## Roadmap
 

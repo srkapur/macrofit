@@ -1,7 +1,7 @@
 import warnings
 import pandas as pd
 from statsmodels.tsa.arima.model import ARIMA
-
+from statsmodels.tools.sm_exceptions import ConvergenceWarning
 
 def search_arima(series, d=0, alpha=0.05, max_p=3, max_q=3):
     rows = []
@@ -10,9 +10,15 @@ def search_arima(series, d=0, alpha=0.05, max_p=3, max_q=3):
             if p_order == 0 and q_order == 0:
                 continue
             try:
-                r = ARIMA(series, order=(p_order, d, q_order)).fit()
+                with warnings.catch_warnings(record=True) as caught:
+                    warnings.simplefilter("always")
+                    r = ARIMA(series, order=(p_order, d, q_order)).fit()
             except Exception:
                 continue
+
+            if any(issubclass(w.category, ConvergenceWarning) for w in caught):
+                continue
+
             pv = r.pvalues.drop("sigma2")
             pv = pv[pv.index.str.startswith(("ar.", "ma."))]
             if (pv < alpha).all():
